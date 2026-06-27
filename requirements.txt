@@ -1,0 +1,41 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+anthropic>=0.34.0          # Claude API — script generation
+requests>=2.31.0           # HTTP scraping
+beautifulsoup4>=4.12.0     # HTML parsing (Cricinfo)
+lxml>=4.9.0                # Fast HTML parser backend for BS4
+
+# ── TTS ───────────────────────────────────────────────────────────────────────
+elevenlabs>=1.50.0         # ElevenLabs API — primary TTS (best Hinglish quality)
+                           # Requires ELEVENLABS_API_KEY in .env
+TTS==0.22.0                # Coqui XTTS v2 — local fallback TTS (no API key needed)
+                           # Requires patch: transformers<=4.43.4 (see setup.sh)
+soundfile>=0.12.1          # Read/write WAV audio arrays
+numpy>=1.25.0,<2.0         # Audio array ops (compatible with moviepy + TTS)
+scipy>=1.11.0              # Per-section speed resampling
+pyttsx3>=2.90              # Last-resort offline TTS (macOS/Windows system voice)
+
+# ── Footage ───────────────────────────────────────────────────────────────────
+yt-dlp>=2024.1.1           # Download from Archive.org
+
+# ── Transcription & Timestamps ────────────────────────────────────────────────
+openai-whisper>=20231117   # Local Whisper for timestamps + subtitles
+
+# ── Video Assembly ────────────────────────────────────────────────────────────
+moviepy>=1.0.3             # Video cutting, stitching, overlays
+# imageio-ffmpeg is pulled in by moviepy; pin if needed:
+# imageio-ffmpeg>=0.4.9
+
+# ── Thumbnail ────────────────────────────────────────────────────────────────
+Pillow>=10.0.0             # Auto-generate YouTube thumbnail
+Wand>=0.6.12               # ImageMagick Python binding — colour grade + glow effects
+                           # Requires: brew install imagemagick (then MAGICK_HOME=/opt/homebrew)
+
+# ── Photo Auto-Download ──────────────────────────────────────────────────────
+duckduckgo-search>=6.0     # Free image search fallback (no API key needed)
+                           # Google Custom Search: set GOOGLE_API_KEY + GOOGLE_CSE_ID in .env
+
+# ── UI (optional) ────────────────────────────────────────────────────────────
+# gradio>=4.0.0            # Gradio web UI — install with: pip install gradio
+
+# ── Env / Config ─────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0       # Load .env file automatically

@@ -1,0 +1,49 @@
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+.env.local
+*.key
+*.pem
+
+# ── Python ────────────────────────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# ── Generated artifacts (videos / audio / thumbnails / subtitles) ─────────────
+output/
+audio/
+thumbnails/
+subtitles/
+projects/
+
+# ── Scraped / downloaded media (copyright-bearing, large) ─────────────────────
+footage/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.flac
+
+# ── Third-party vendored tool (ships with its own git history) ────────────────
+vendor/
+
+# ── Model weights / caches ────────────────────────────────────────────────────
+*.pt
+*.onnx
+.cache/
+
+# ── Personal AI-assistant workflow config (not project docs) ──────────────────
+Claude.md
+CLAUDE.md
+tasks/
